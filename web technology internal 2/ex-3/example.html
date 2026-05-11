@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DHTML Sign-Up</title>
+    <style>
+        /* CSS: Styling the structure */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+            background-color: #f4f4f9;
+        }
+        .signup-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        #msg {
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            height: 18px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:disabled {
+            background-color: #bdc3c7;
+        }
+    </style>
+</head>
+<body>
+
+<div class="signup-card">
+    <h2>Create Account</h2>
+    
+    <!-- HTML Structure -->
+    <input type="text" id="userName" placeholder="Full Name">
+    <input type="email" id="userEmail" placeholder="Email Address">
+    <input type="password" id="userPass" placeholder="Password" onkeyup="validatePassword()">
+    
+    <!-- Dynamic Feedback Area -->
+    <div id="msg"></div>
+    
+    <button id="submitBtn" disabled onclick="success()">Sign Up</button>
+</div>
+
+<script>
+    // JavaScript: The Dynamic Logic
+    function validatePassword() {
+        const pass = document.getElementById("userPass").value;
+        const msg = document.getElementById("msg");
+        const btn = document.getElementById("submitBtn");
+
+        if (pass.length === 0) {
+            msg.innerHTML = "";
+            btn.disabled = true;
+        } else if (pass.length < 6) {
+            // Dynamically changing CSS and HTML
+            msg.innerHTML = "Too short!";
+            msg.style.color = "red";
+            btn.disabled = true;
+        } else {
+            msg.innerHTML = "Strong password!";
+            msg.style.color = "green";
+            btn.disabled = false; // Enabling the button dynamically
+        }
+    }
+
+    function success() {
+        const name = document.getElementById("userName").value;
+        alert("Welcome, " + name + "! Account created successfully.");
+    }
+</script>
+
+</body>
+</html>

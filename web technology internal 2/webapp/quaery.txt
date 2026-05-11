@@ -1,0 +1,93 @@
+-- Create Database
+CREATE DATABASE onlineexam;
+
+-- Use Database
+USE onlineexam;
+
+
+
+-- Create Students Table
+CREATE TABLE students
+(
+    username VARCHAR(50),
+    password VARCHAR(50)
+);
+
+
+
+-- Insert Student Data
+INSERT INTO students VALUES
+('student1','1234');
+
+
+
+-- Create Questions Table
+CREATE TABLE questions
+(
+    qid INT PRIMARY KEY,
+
+    question VARCHAR(200),
+
+    option1 VARCHAR(100),
+
+    option2 VARCHAR(100),
+
+    option3 VARCHAR(100),
+
+    option4 VARCHAR(100),
+
+    answer VARCHAR(100)
+);
+
+
+
+-- Insert Question 1
+INSERT INTO questions VALUES
+(
+1,
+'Capital of India?',
+'Delhi',
+'Mumbai',
+'Chennai',
+'Kolkata',
+'Delhi'
+);
+
+
+
+-- Insert Question 2
+INSERT INTO questions VALUES
+(
+2,
+'2 + 2 = ?',
+'2',
+'4',
+'6',
+'8',
+'4'
+);
+
+
+
+-- Show Databases
+SHOW DATABASES;
+
+
+
+-- Use Database Again
+USE onlineexam;
+
+
+
+-- Show Tables
+SHOW TABLES;
+
+
+
+-- View Students Table
+SELECT * FROM students;
+
+
+
+-- View Questions Table
+SELECT * FROM questions;

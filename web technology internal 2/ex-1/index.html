@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GIS Map</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            text-align:center;
+            background:#f2f2f2;
+        }
+
+        h1{
+            color:darkblue;
+        }
+
+        img{
+            width:700px;
+            border:3px solid black;
+        }
+
+        #info{
+            margin-top:20px;
+            padding: 15px;
+            width:60%;
+            margin-left:auto;
+            margin-right:auto;
+            background:white;
+            border-radius:10px;
+            box-shadow:0px 0px 5px gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>India Geographic Information System</h1>
+
+<!-- Local Image -->
+<img src="image.jpg" usemap="#indiaMap">
+
+<map name="indiaMap">
+
+    <!-- Tamil Nadu -->
+    <area shape="rect"
+          coords="430,500,520,580"
+          href="#"
+          onclick="showData(
+          'Tamil Nadu',
+          'Population: 72 Million',
+          'Economy: IT, Agriculture, Automobile')">
+
+    <!-- Karnataka -->
+    <area shape="rect"
+          coords="330,420,420,520"
+          href="#"
+          onclick="showData(
+          'Karnataka',
+          'Population: 68 Million',
+          'Economy: IT, Biotechnology')">
+
+    <!-- Maharashtra -->
+    <area shape="rect"
+          coords="240,300,360,420"
+          href="#"
+          onclick="showData(
+          'Maharashtra',
+          'Population: 124 Million',
+          'Economy: Finance, Manufacturing')">
+
+</map>
+
+<div id="info">
+    Click a state on the map to view details.
+</div>
+
+<script>
+
+function showData(state,population,economy)
+{
+    document.getElementById("info").innerHTML =
+    "<h2>"+state+"</h2>" +
+    "<p>"+population+"</p>" +
+    "<p>"+economy+"</p>";
+}
+
+</script>
+
+</body>
+</html>

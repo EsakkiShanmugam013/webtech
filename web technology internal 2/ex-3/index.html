@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Registration Form</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f2f2f2;
+        margin:0;
+        padding:20px;
+    }
+
+    .container{
+        max-width:900px;
+        margin:auto;
+        background:white;
+        padding:25px;
+        border-radius:10px;
+        box-shadow:0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h1{
+        text-align:center;
+        color:#333;
+    }
+
+    .attendee{
+        border:2px solid #ddd;
+        padding:15px;
+        margin-bottom:20px;
+        border-radius:8px;
+        background:#fafafa;
+    }
+
+    label{
+        display:block;
+        margin-top:10px;
+        font-weight:bold;
+    }
+
+    input, select, textarea{
+        width:100%;
+        padding:8px;
+        margin-top:5px;
+        border:1px solid #ccc;
+        border-radius:5px;
+    }
+
+    .sessions label{
+        font-weight:normal;
+        display:block;
+        margin-top:8px;
+    }
+
+    button{
+        margin-top:20px;
+        padding:10px 20px;
+        border:none;
+        border-radius:5px;
+        background:#007bff;
+        color:white;
+        cursor:pointer;
+        font-size:16px;
+    }
+
+    button:hover{
+        background:#0056b3;
+    }
+
+    .cost-box{
+        margin-top:20px;
+        font-size:20px;
+        font-weight:bold;
+        color:green;
+    }
+
+    .error{
+        color:red;
+        font-size:14px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Event Registration Form</h1>
+
+<form id="registrationForm">
+
+<div id="attendeeContainer">
+
+<div class="attendee">
+
+<h3>Attendee 1</h3>
+
+<label>Full Name</label>
+<input type="text" class="name" required>
+
+<label>Email</label>
+<input type="email" class="email" required>
+
+<label>Age</label>
+<input type="number" class="age" required>
+
+<label>Special Requirements</label>
+<textarea class="special"></textarea>
+
+<div class="sessions">
+<label><input type="checkbox" value="100" data-time="9-11"> AI Workshop (9AM-11AM) - ₹100</label>
+
+<label><input type="checkbox" value="150" data-time="10-12"> Cyber Security (10AM-12PM) - ₹150</label>
+
+<label><input type="checkbox" value="200" data-time="1-3"> Robotics Lab (18+ only) (1PM-3PM) - ₹200</label>
+</div>
+
+<div class="error"></div>
+
+</div>
+
+</div>
+
+<button type="button" onclick="addAttendee()">Add Another Attendee</button>
+
+<div class="cost-box">
+Total Cost: ₹<span id="totalCost">0</span>
+</div>
+
+<button type="submit">Submit Registration</button>
+
+</form>
+
+</div>
+
+<script>
+
+let attendeeCount = 1;
+
+function addAttendee(){
+
+    attendeeCount++;
+
+    let attendeeDiv = document.createElement("div");
+    attendeeDiv.classList.add("attendee");
+
+    attendeeDiv.innerHTML = `
+        <h3>Attendee ${attendeeCount}</h3>
+
+        <label>Full Name</label>
+        <input type="text" class="name" required>
+
+        <label>Email</label>
+        <input type="email" class="email" required>
+
+        <label>Age</label>
+        <input type="number" class="age" required>
+
+        <label>Special Requirements</label>
+        <textarea class="special"></textarea>
+
+        <div class="sessions">
+            <label><input type="checkbox" value="100" data-time="9-11"> AI Workshop (9AM-11AM) - ₹100</label>
+
+            <label><input type="checkbox" value="150" data-time="10-12"> Cyber Security (10AM-12PM) - ₹150</label>
+
+            <label><input type="checkbox" value="200" data-time="1-3"> Robotics Lab (18+ only) (1PM-3PM) - ₹200</label>
+        </div>
+
+        <div class="error"></div>
+    `;
+
+    document.getElementById("attendeeContainer").appendChild(attendeeDiv);
+
+    addCheckboxEvents();
+}
+
+function addCheckboxEvents(){
+
+    let checkboxes = document.querySelectorAll("input[type='checkbox']");
+
+    checkboxes.forEach(box => {
+        box.addEventListener("change", calculateCost);
+    });
+}
+
+function calculateCost(){
+
+    let total = 0;
+
+    let checkboxes = document.querySelectorAll("input[type='checkbox']:checked");
+
+    checkboxes.forEach(box => {
+        total += parseInt(box.value);
+    });
+
+    document.getElementById("totalCost").innerText = total;
+}
+
+addCheckboxEvents();
+
+document.getElementById("registrationForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let attendees = document.querySelectorAll(".attendee");
+
+    let emailList = [];
+
+    let summary = "";
+    let valid = true;
+
+    attendees.forEach((attendee, index) => {
+
+        let name = attendee.querySelector(".name").value.trim();
+        let email = attendee.querySelector(".email").value.trim();
+        let age = parseInt(attendee.querySelector(".age").value);
+
+        let selectedSessions = attendee.querySelectorAll("input[type='checkbox']:checked");
+
+        let errorDiv = attendee.querySelector(".error");
+        errorDiv.innerHTML = "";
+
+        // Email validation
+        let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+        if(!emailPattern.test(email)){
+            errorDiv.innerHTML = "Invalid Email Format";
+            valid = false;
+            return;
+        }
+
+        // Duplicate email check
+        if(emailList.includes(email)){
+            errorDiv.innerHTML = "Duplicate Email Registration Not Allowed";
+            valid = false;
+            return;
+        }
+
+        emailList.push(email);
+
+        // Session conflict check
+        let timeSlots = [];
+
+        selectedSessions.forEach(session => {
+
+            let time = session.getAttribute("data-time");
+
+            if(timeSlots.includes(time)){
+                errorDiv.innerHTML = "Session Time Conflict Detected";
+                valid = false;
+                return;
+            }
+
+            // AI Workshop & Cyber Security overlap
+            if(
+                (time == "9-11" && timeSlots.includes("10-12")) ||
+                (time == "10-12" && timeSlots.includes("9-11"))
+            ){
+                errorDiv.innerHTML = "AI Workshop and Cyber Security timings overlap";
+                valid = false;
+                return;
+            }
+
+            timeSlots.push(time);
+
+            // Age validation for Robotics
+            if(session.value == "200" && age < 18){
+                errorDiv.innerHTML = "Robotics Lab requires age 18+";
+                valid = false;
+                return;
+            }
+
+        });
+
+        summary += `
+Attendee ${index+1}
+Name: ${name}
+Email: ${email}
+Age: ${age}
+
+`;
+    });
+
+    if(valid){
+
+        let totalCost = document.getElementById("totalCost").innerText;
+
+        let confirmMsg = `
+REGISTRATION SUMMARY
+
+${summary}
+
+Total Cost: ₹${totalCost}
+
+Do you want to confirm submission?
+        `;
+
+        if(confirm(confirmMsg)){
+            alert("Registration Submitted Successfully!");
+            document.getElementById("registrationForm").reset();
+            document.getElementById("totalCost").innerText = "0";
+        }
+    }
+
+});
+
+</script>
+
+</body>
+</html>

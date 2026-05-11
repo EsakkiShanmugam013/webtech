@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="students.xsl"?>
+
+<students xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="students.xsd">
+
+    <student>
+        <studentId>101</studentId>
+        <name>Arun</name>
+        <department>CSE</department>
+        <semester>5</semester>
+
+        <subjects>
+            <subject>
+                <subjectName>Java</subjectName>
+                <marks>85</marks>
+            </subject>
+
+            <subject>
+                <subjectName>DBMS</subjectName>
+                <marks>90</marks>
+            </subject>
+        </subjects>
+    </student>
+
+    <student>
+        <studentId>102</studentId>
+        <name>Kavin</name>
+        <department>ECE</department>
+        <semester>4</semester>
+
+        <subjects>
+            <subject>
+                <subjectName>Networks</subjectName>
+                <marks>88</marks>
+            </subject>
+
+            <subject>
+                <subjectName>Microprocessor</subjectName>
+                <marks>92</marks>
+            </subject>
+        </subjects>
+    </student>
+
+</students>

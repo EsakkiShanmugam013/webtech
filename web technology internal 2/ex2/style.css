@@ -1,0 +1,53 @@
+/* External CSS */
+
+/* Body */
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f2f2f2;
+}
+
+/* Navbar */
+
+.navbar{
+    background:darkblue;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+/* Layout */
+
+.layout{
+    display:flex;
+    gap:20px;
+    padding:20px;
+}
+
+/* Floating Social Sidebar */
+
+.social-sidebar{
+    position:fixed;
+    left:0;
+    top:40%;
+    display:flex;
+    flex-direction:column;
+    background:white;
+    box-shadow:0px 0px 5px gray;
+    padding:10px;
+}
+
+.social-sidebar a{
+    margin:10px 0;
+    text-decoration:none;
+    color:darkblue;
+    font-weight:bold;
+}
+
+/* TOC Links */
+
+.toc a{
+    text-decoration:none;
+    color:#333;
+}
